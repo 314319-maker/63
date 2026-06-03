@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理財大富翁 | Financial Monopoly</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Elements for Aesthetics -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="app-container glass-panel">
+        <header class="app-header">
+            <h1>💸 理財大富翁</h1>
+            <p>Financial Monopoly</p>
+        </header>
+
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="screen active">
+            <h2>遊戲設定</h2>
+            <form id="setup-form">
+                <div class="form-group">
+                    <label for="turns-input">總回合數 (Turns)</label>
+                    <input type="number" id="turns-input" value="10" min="5" max="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="players-input">遊玩人數 (Players)</label>
+                    <input type="number" id="players-input" value="2" min="1" max="4" required>
+                </div>
+
+                <div id="player-names-container" class="form-group">
+                    <!-- Player name inputs will be generated here by JS -->
+                </div>
+
+                <button type="submit" class="btn primary-btn">開始遊戲</button>
+            </form>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="turn-info">
+                    <span class="label">剩餘回合</span>
+                    <span id="turns-left" class="value">10</span>
+                </div>
+                <div class="current-player-info">
+                    <span class="label">當前玩家</span>
+                    <span id="current-player-name" class="value highlight">Player 1</span>
+                </div>
+            </div>
+
+            <div class="players-status" id="players-status">
+                <!-- Player status cards will be generated here -->
+            </div>
+
+            <div class="game-board-container">
+                <div id="game-board" class="game-board">
+                    <!-- Board cells will be generated here -->
+                </div>
+                <!-- Player pieces will be overlayed here -->
+                <div id="pieces-layer" class="pieces-layer"></div>
+            </div>
+
+            <div class="game-controls">
+                <button id="roll-dice-btn" class="btn action-btn">🎲 擲骰子</button>
+                <div id="dice-result" class="dice-result hidden">
+                    <span>⚀</span>
+                </div>
+            </div>
+
+            <!-- Event Modal (Glassmorphism Modal) -->
+            <div id="event-modal" class="modal-overlay hidden">
+                <div class="modal glass-panel">
+                    <h3 id="event-title">事件標題</h3>
+                    <p id="event-description">事件發生了什麼事！</p>
+                    <div id="event-effect" class="effect-text">資產 - $1000</div>
+                    <button id="event-close-btn" class="btn primary-btn">確定</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- End Screen -->
+        <section id="end-screen" class="screen hidden">
+            <h2>遊戲結算</h2>
+            <div class="leaderboard">
+                <h3>🏆 排行榜</h3>
+                <ol id="ranking-list" class="ranking-list">
+                    <!-- Rankings will be inserted here -->
+                </ol>
+            </div>
+
+            <div class="analysis-section">
+                <h3>🧠 你的理財人格</h3>
+                <div id="analysis-result" class="analysis-result">
+                    <!-- Result text will be inserted here -->
+                </div>
+            </div>
+
+            <button id="restart-btn" class="btn primary-btn">🔄 重新開始</button>
+        </section>
+    </main>
+
+    <script src="events.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
